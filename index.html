@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Genelynnn ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fce4e4, #f8d5d5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts background */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-hearts i {
+            position: absolute;
+            color: rgba(255, 120, 120, 0.15);
+            animation: floatUp 15s linear infinite;
+            font-size: 24px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .page {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 250, 245, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(220, 100, 100, 0.2), 0 0 0 2px #fff5f5, 0 0 0 5px #ffd7d7;
+            padding: 40px 35px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 200, 200, 0.5);
+        }
+
+        /* Letter styling */
+        .letter {
+            background-color: #fff9f9;
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: inset 0 0 0 2px #ffe1e1, 0 10px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .letter:before {
+            content: "❤️";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            background: #fff9f9;
+            padding: 0 20px;
+            color: #ff8a8a;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #b13e3e;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 2px 2px 4px rgba(255, 180, 180, 0.3);
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #b13e3e;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-family: 'Brush Script MT', cursive;
+            text-align: center;
+        }
+
+        .letter-content {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #4a3b3b;
+            text-align: justify;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 40px;
+            font-size: 1.3rem;
+            color: #b13e3e;
+            border-top: 2px dashed #ffc9c9;
+            padding-top: 25px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 20px;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(190, 70, 70, 0.2);
+            background: linear-gradient(145deg, #ffb3b3, #ff9b9b);
+            color: white;
+            letter-spacing: 2px;
+            border: 2px solid #ffe6e6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(190, 70, 70, 0.3);
+            background: linear-gradient(145deg, #ff9b9b, #ff8383);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .decision-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn {
+            background: linear-gradient(145deg, #77b377, #5fa05f);
+            font-size: 1.5rem;
+            padding: 18px 50px;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .no-btn {
+            background: linear-gradient(145deg, #d36b6b, #c45c5c);
+            font-size: 1.5rem;
+            padding: 18px 50px;
+            z-index: 10;
+        }
+
+        .yes-btn:hover {
+            background: linear-gradient(145deg, #5fa05f, #4f8b4f);
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(145deg, #c45c5c, #b34b4b);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #fff3f3;
+            border-radius: 20px;
+            border-left: 10px solid #ff9b9b;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .message h3 {
+            color: #b13e3e;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .message p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a3b3b;
+            margin-bottom: 15px;
+        }
+
+        .heart-emoji {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        /* Progress indicator */
+        .page-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ffc9c9;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #b13e3e;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px #ff9b9b;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .page {
+                padding: 25px 20px;
+            }
+            
+            .letter {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .letter-content {
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+            
+            .btn {
+                padding: 14px 35px;
+                font-size: 1.2rem;
+            }
+            
+            .yes-btn, .no-btn {
+                font-size: 1.3rem;
+                padding: 15px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .decision-buttons {
+                gap: 15px;
+            }
+            
+            .yes-btn, .no-btn {
+                font-size: 1.2rem;
+                padding: 12px 30px;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background floating hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Page 1: Happy Valentine's Day -->
+    <div class="page" id="page1">
+        <div class="letter">
+            <h1>Happy Valentine's Day</h1>
+            <h2>Genelynnn ❤️</h2>
+            
+            <div class="button-container">
+                <button class="btn" id="toPage2Btn">Open Your Letter</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <i class="fas fa-heart" style="color: #ff8a8a; font-size: 24px; margin: 0 5px;"></i>
+                <i class="fas fa-heart" style="color: #ff8a8a; font-size: 30px; margin: 0 5px;"></i>
+                <i class="fas fa-heart" style="color: #ff8a8a; font-size: 24px; margin: 0 5px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: The Letter -->
+    <div class="page" id="page2" style="display: none;">
+        <div class="letter">
+            <div class="letter-content">
+                <p>Hello my love,</p>
+                <p>I miss you so much. I hope you're doing okay, that your classes are going well, and that you're taking care of yourself. I just want you to know that I'm thinking of you every day, every minute. I miss you a lot.</p>
+                <p>Will you be my better half again? I know I'm not the best for you, but I promise I will really try my best and give you my all. If we have trust issues, I can give you anything you need — my accounts, my emails, whatever you want. Just say what you need from me, and I'll do it if it's in my power.</p>
+                <p>So if you don't have someone else, can you please give me a chance? I promise I won't mess it up.</p>
+                <p>Can you be my Valentine?</p>
+            </div>
+            
+            <div class="decision-buttons">
+                <button class="btn yes-btn" id="yesBtn2">YES</button>
+                <button class="btn no-btn" id="noBtn2">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Final Message -->
+    <div class="page" id="page3" style="display: none;">
+        <div class="letter">
+            <div class="letter-content">
+                <p>AHAHAHAHAHAHAHAHAHA</p>
+                <p>I'm sorry for forcing the yes — I saw this idea on the internet and had to try it! Even if your answer is no, I can't actually force you, right? I can only try my best and hope you'll see how I truly feel.</p>
+                <p>But... could you still talk to me once? Just once. Even if your answer is no, I'd still love to talk to you — if that's okay with you, of course.</p>
+                <p>I love you. I miss you.</p>
+                <p>I know we didn't spend much time together, but it meant the world to me. I keep looking back at it, even though I probably shouldn't. I'll wait for your response.</p>
+                <div class="signature">
+                    Yours truly and forever,<br>
+                    Zain ❤️
+                </div>
+            </div>
+            
+            <div class="heart-emoji">❤️ ❤️ ❤️</div>
+        </div>
+    </div>
+
+    <!-- Page indicator dots -->
+    <div class="page-indicator" style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 20;">
+        <div class="dot active" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create background hearts
+            const bgHearts = document.getElementById('bgHearts');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fas fa-heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.opacity = '0.2';
+                bgHearts.appendChild(heart);
+            }
+
+            // Get page elements
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            
+            const dot1 = document.getElementById('dot1');
+            const dot2 = document.getElementById('dot2');
+            const dot3 = document.getElementById('dot3');
+
+            // Button elements
+            const toPage2Btn = document.getElementById('toPage2Btn');
+            const yesBtn2 = document.getElementById('yesBtn2');
+            const noBtn2 = document.getElementById('noBtn2');
+
+            // YES button size variables
+            let yesBtnSize = 1.5; // rem units
+            let noClickCount = 0;
+
+            // Navigate to page 2
+            toPage2Btn.addEventListener('click', function() {
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+                page3.style.display = 'none';
+                dot1.classList.remove('active');
+                dot2.classList.add('active');
+                dot3.classList.remove('active');
+            });
+
+            // Navigate to page 3 (YES clicked)
+            function goToPage3() {
+                page1.style.display = 'none';
+                page2.style.display = 'none';
+                page3.style.display = 'block';
+                dot1.classList.remove('active');
+                dot2.classList.remove('active');
+                dot3.classList.add('active');
+            }
+
+            // YES button click
+            yesBtn2.addEventListener('click', function() {
+                goToPage3();
+            });
+
+            // NO button click - makes YES button bigger
+            noBtn2.addEventListener('click', function() {
+                noClickCount++;
+                
+                // Increase YES button size
+                yesBtnSize = 1.5 + (noClickCount * 0.2);
+                
+                // Apply new size with some limits
+                if (yesBtnSize <= 3.5) {
+                    yesBtn2.style.fontSize = yesBtnSize + 'rem';
+                    yesBtn2.style.padding = (18 + (noClickCount * 4)) + 'px ' + (50 + (noClickCount * 10)) + 'px';
+                }
+                
+                // Move NO button randomly (like before)
+                const container = document.querySelector('.decision-buttons');
+                const containerRect = container.getBoundingClientRect();
+                const noBtnRect = noBtn2.getBoundingClientRect();
+                
+                // Calculate max positions to keep button within container
+                const maxX = containerRect.width - noBtnRect.width;
+                const maxY = containerRect.height - noBtnRect.height;
+                
+                // Generate random position
+                const randomX = Math.max(0, Math.min(maxX, Math.random() * maxX));
+                const randomY = Math.max(0, Math.min(maxY, Math.random() * maxY));
+                
+                // Apply position (if container is flex, we need absolute positioning)
+                noBtn2.style.position = 'relative';
+                noBtn2.style.left = randomX + 'px';
+                noBtn2.style.top = randomY + 'px';
+                
+                // Change NO button text playfully
+                const noTexts = ['No', 'Sure?', 'Think again', 'Please?', '🥺', 'Click YES!', 'I dare you', 'Last chance?'];
+                noBtn2.textContent = noTexts[noClickCount % noTexts.length];
+                
+                // If clicked too many times, automatically go to page 3 (fun surprise)
+                if (noClickCount >= 8) {
+                    goToPage3();
+                }
+            });
+
+            // Reset button positions on window resize
+            window.addEventListener('resize', function() {
+                if (noBtn2) {
+                    noBtn2.style.position = 'static';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
